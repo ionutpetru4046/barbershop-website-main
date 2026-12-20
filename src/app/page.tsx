@@ -18,8 +18,6 @@ export default function Home() {
       <ScrollWrapper>
         <main className="bg-[var(--background)] text-[var(--foreground)]">
           {/* Hero */}
-
-          {/* Hero */}
           <section
             className="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--ink)] px-5 pb-24 pt-32 text-center sm:px-8"
             aria-label="Josh's Turkish Barbers"
@@ -112,7 +110,7 @@ export default function Home() {
           <section
             id="services"
             data-aos="fade-up"
-            className="py-20 sm:py-28 px-4 sm:px-6 md:px-12 bg-white"
+            className="bg-[#101010] px-4 py-20 sm:px-6 sm:py-28 md:px-12"
             aria-labelledby="services-heading"
           >
             <div className="max-w-6xl mx-auto">
@@ -120,11 +118,11 @@ export default function Home() {
                 <span className="section-label">What we offer</span>
                 <h2
                   id="services-heading"
-                  className="scroll-offset font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]"
+                  className="scroll-offset font-display text-4xl sm:text-5xl font-semibold text-[var(--cream)]"
                 >
                   Our Services
                 </h2>
-                <p className="mt-4 text-[var(--muted)] max-w-lg mx-auto">
+                <p className="mx-auto mt-4 max-w-lg text-white/55">
                   From classic scissor cuts to sharp skin fades — every service
                   is tailored to you.
                 </p>
@@ -196,13 +194,9 @@ export default function Home() {
           </section>
 
           {/* Gallery */}
-          <section
-            id="gallery"
-            aria-label="Gallery section"
-            className="py-20 sm:py-28 px-4 sm:px-6 md:px-12 bg-[var(--cream)]"
-          >
+          <div id="gallery">
             <Gallery />
-          </section>
+          </div>
         </main>
 
         <AboutUs />
