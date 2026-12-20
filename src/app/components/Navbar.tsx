@@ -51,9 +51,10 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
-  const headerStyle = scrolled
-    ? "bg-[var(--ink)]/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.2)] py-3"
-    : "bg-gradient-to-b from-black/50 to-transparent py-5";
+  const headerStyle =
+    scrolled || pathname !== "/"
+      ? "bg-[var(--ink)]/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.2)] py-3"
+      : "bg-gradient-to-b from-black/50 to-transparent py-5";
 
   return (
     <header
@@ -115,9 +116,10 @@ export default function Navbar() {
           </Link>
         </div>
 
+        {/* Mobile menu button */}
         <button
           type="button"
-          className="relative z-20 rounded-full border border-white/20 p-2.5 text-white transition-colors hover:border-[var(--gold)] hover:text-[var(--gold)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] lg:hidden"
+          className="relative z-[80] rounded-full border border-white/20 p-2.5 text-white transition-colors hover:border-[var(--gold)] hover:text-[var(--gold)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] lg:hidden"
           onClick={() => setIsOpen((open) => !open)}
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
@@ -127,49 +129,56 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <div
-        id="mobile-navigation"
-        aria-hidden={!isOpen}
-        className={`fixed inset-0 z-10 flex flex-col justify-center bg-[var(--ink)] px-7 pb-10 pt-24 transition-all duration-300 lg:hidden ${
-          isOpen
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-3 opacity-0 pointer-events-none"
-        }`}
-      >
-        <div className="mx-auto w-full max-w-md">
-          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-[var(--gold)]">
-            Josh&apos;s Turkish Barbers
-          </p>
+      {/* Mobile fullscreen navigation */}
+      {isOpen && (
+        <div
+          id="mobile-navigation"
+          className="fixed inset-0 z-[60] flex min-h-screen flex-col justify-center overflow-y-auto bg-[#0a0a0a] px-7 py-28 lg:hidden"
+        >
+          <div className="mx-auto w-full max-w-md">
+            <div className="mb-10">
+              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c9a227]">
+                Josh&apos;s Turkish Barbers
+              </span>
 
-          <ul className="flex flex-col">
-            {navLinks.map((item, index) => (
-              <li key={item.label}>
-                <Link
-                  href={item.href}
-                  tabIndex={isOpen ? 0 : -1}
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-between border-b border-white/10 py-4 font-display text-3xl text-white transition-colors hover:text-[var(--gold)]"
-                >
-                  <span>{item.label}</span>
-                  <span className="text-sm text-[var(--gold)]/60">
-                    0{index + 1}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+              <div className="mt-4 h-px w-14 bg-[#c9a227]" />
+            </div>
 
-          <Link
-            href="/booking"
-            onClick={() => setIsOpen(false)}
-            tabIndex={isOpen ? 0 : -1}
-            className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--gold)] px-6 py-4 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-[var(--gold-hover)]"
-          >
-            Book your appointment
-            <ArrowUpRight size={17} />
-          </Link>
+            <nav aria-label="Mobile navigation">
+              <ul className="flex flex-col">
+                {navLinks.map((item, index) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center justify-between border-b border-white/15 py-4 font-display text-3xl transition-colors duration-200 hover:text-[#c9a227]"
+                      style={{ color: "#f5f0e8", opacity: 1 }}
+                    >
+                      <span>{item.label}</span>
+                      <span className="text-xs tracking-widest text-[#c9a227]/70">
+                        0{index + 1}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <Link
+              href="/booking"
+              onClick={() => setIsOpen(false)}
+              className="mt-9 flex w-full items-center justify-center gap-3 rounded-full bg-[#c9a227] px-6 py-4 text-sm font-bold text-[#0a0a0a] transition-colors hover:bg-[#b8921f]"
+            >
+              Book your appointment
+              <ArrowUpRight size={17} />
+            </Link>
+
+            <p className="mt-8 text-center text-[10px] uppercase tracking-[0.25em] text-white/40">
+              Belmayne · Dublin
+            </p>
+          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }

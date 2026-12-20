@@ -18,61 +18,93 @@ export default function Home() {
       <ScrollWrapper>
         <main className="bg-[var(--background)] text-[var(--foreground)]">
           {/* Hero */}
+
+          {/* Hero */}
           <section
-            className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 sm:px-6 overflow-hidden"
-            aria-label="Hero section"
+            className="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--ink)] px-5 pb-24 pt-32 text-center sm:px-8"
+            aria-label="Josh's Turkish Barbers"
           >
+            {/* Background video */}
             <video
               autoPlay
               loop
               muted
               playsInline
+              preload="metadata"
               aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 -z-20 h-full w-full object-cover"
             >
               <source src="/baerber-pole-background.mp4" type="video/mp4" />
             </video>
 
-            <div className="absolute inset-0 bg-gradient-to-b from-[var(--ink)]/80 via-[var(--ink)]/65 to-[var(--ink)]/90" />
+            {/* Cinematic overlays */}
+            <div className="absolute inset-0 -z-10 bg-[var(--ink)]/55" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[var(--ink)]/65 via-transparent to-[var(--ink)]/95" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[var(--ink)]/35 via-transparent to-[var(--ink)]/35" />
 
-            <div className="relative z-10 max-w-3xl mx-auto animate-fade-in-up">
-              <span className="section-label text-[var(--gold)]">
-                Belmayne, Dublin
-              </span>
-              <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold text-white tracking-tight leading-[1.05] mb-6">
-                Josh&apos;s Turkish Barbers
+            {/* Hero content */}
+            <div className="relative z-10 mx-auto w-full max-w-5xl animate-fade-in-up">
+              <div className="mb-8 flex items-center justify-center gap-4">
+                <span className="h-px w-9 bg-[var(--gold)]/70" />
+                <span className="text-xs font-medium uppercase tracking-[0.3em] text-[var(--gold)] sm:text-sm">
+                  Belmayne · Dublin
+                </span>
+                <span className="h-px w-9 bg-[var(--gold)]/70" />
+              </div>
+
+              <h1 className="font-display text-6xl font-semibold leading-[0.95] tracking-tight text-white sm:text-7xl md:text-8xl lg:text-9xl">
+                Josh&apos;s Turkish
+                <span className="mt-2 block text-[var(--gold)]">Barbers</span>
               </h1>
-              <p className="text-lg sm:text-xl text-white/80 font-light max-w-xl mx-auto mb-10 leading-relaxed animate-fade-in-up-delay">
+
+              <div className="mx-auto my-8 h-px w-16 bg-[var(--gold)]/70" />
+
+              <p className="mx-auto mb-10 max-w-xl text-base font-light leading-relaxed text-white/75 sm:text-lg md:text-xl">
                 Precision cuts, traditional hot towel shaves, and a welcome
                 you&apos;ll feel the moment you walk in.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up-delay">
-                <Link href="/booking" className="btn-primary">
+
+              <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <Link
+                  href="/booking"
+                  className="btn-primary min-w-48 justify-center"
+                >
                   Book your style
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a href="#services" className="btn-outline">
-                  View services
+
+                <a
+                  href="#services"
+                  className="btn-outline min-w-48 justify-center"
+                >
+                  Explore services
                 </a>
               </div>
-              <div className="mt-14 flex flex-wrap items-center justify-center gap-6 text-sm text-white/60">
+
+              {/* Trust details */}
+              <div className="mt-14 flex flex-col items-center justify-center gap-4 text-xs uppercase tracking-[0.16em] text-white/65 sm:flex-row sm:gap-9 sm:text-sm">
                 <span className="inline-flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[var(--gold)]" />
+                  <Clock className="h-4 w-4 text-[var(--gold)]" />
                   Open 7 days a week
                 </span>
+
+                <span className="hidden h-4 w-px bg-white/25 sm:block" />
+
                 <span className="inline-flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[var(--gold)]" />
+                  <MapPin className="h-4 w-4 text-[var(--gold)]" />
                   Walk-ins welcome
                 </span>
               </div>
             </div>
 
+            {/* Scroll indicator */}
             <a
               href="#services"
-              className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 hover:text-white/70 transition text-xs tracking-widest uppercase"
+              className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-white/45 transition-colors duration-300 hover:text-[var(--gold)]"
               aria-label="Scroll to services"
             >
-              Scroll
+              Discover
+              <span className="h-10 w-px bg-gradient-to-b from-[var(--gold)] to-transparent" />
             </a>
           </section>
 
