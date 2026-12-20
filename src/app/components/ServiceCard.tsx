@@ -23,58 +23,73 @@ export default function ServiceCard({
   serviceType,
 }: ServiceCardProps) {
   return (
-    <article
-      className="group relative min-h-[340px] md:min-h-[370px] rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-transform duration-300 transform-gpu hover:-translate-y-1"
-      style={{
-        backgroundImage: `linear-gradient(120deg, rgba(27,30,36,0.85) 55%, rgba(27,30,36,0.5) 100%), url(${backgroundImages[serviceType]})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        border: "1.5px solid rgba(217,181,0,0.13)",
-        boxShadow:
-          "0 8px 32px 0 rgba(31,38,135,0.13), 0 1.5px 6px 0 rgba(217,181,0,0.06)",
-      }}
-    >
-      {/* Gold edge top-right shimmer */}
-      <div className="absolute top-0 right-0 w-32 h-1.5 bg-gradient-to-l from-[var(--gold)] via-transparent to-transparent blur-sm opacity-55" />
+    <article className="group relative isolate flex min-h-[360px] flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-[#151515] shadow-[0_12px_35px_rgba(0,0,0,0.25)] transition-all duration-500 hover:-translate-y-1 hover:border-[var(--gold)]/50 hover:shadow-[0_20px_45px_rgba(0,0,0,0.4)] sm:min-h-[380px]">
+      {/* Background image */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110"
+        style={{
+          backgroundImage: `url("${backgroundImages[serviceType]}")`,
+        }}
+      />
 
-      <div className="relative z-10 flex h-full flex-col justify-between p-7 backdrop-blur-[3.5px]">
-        {/* Modern floating price card */}
-        <div className="flex justify-end">
-          <span className="bg-[var(--gold)]/90 text-[var(--ink)] font-display text-lg font-bold rounded-xl px-4 py-1 shadow-md border border-yellow-200/40 backdrop-blur-sm select-none hover:scale-105 transition-transform duration-200">
-            {price}
-          </span>
-        </div>
-        {/* Title and description */}
-        <div>
-          <h3 className="font-display text-2xl md:text-3xl font-extrabold mb-2 text-white/90 drop-shadow-md">
-            {title}
-          </h3>
-          <p className="mb-6 text-white/80 text-[15px] leading-relaxed line-clamp-3 font-medium drop-shadow-sm">
-            {description}
-          </p>
-          <div className="flex items-center justify-between gap-4">
-            <Link
-              href="/booking"
-              className="btn-primary !bg-[var(--gold)] !text-[var(--ink)] !font-semibold text-xs uppercase tracking-wide rounded-lg py-2 px-5 shadow-lg shadow-[var(--gold)]/10 ring-1 ring-[var(--gold)]/50 hover:scale-105 hover:bg-[var(--ink)] hover:text-[var(--gold)] hover:ring-[var(--gold)]/90 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--gold)]"
-              style={{
-                boxShadow:
-                  "0 3px 12px 0 rgba(217,181,0,0.17), 0 1.5px 6px 0 rgba(217,181,0,0.13)",
-              }}
-              tabIndex={0}
+      {/* Cinematic dark overlay */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-[#090909] via-[#090909]/75 to-[#090909]/10 transition-opacity duration-500 group-hover:from-[#090909]/95 group-hover:via-[#090909]/65"
+      />
+
+      {/* Subtle gold accent */}
+      <div
+        aria-hidden="true"
+        className="absolute left-0 top-0 h-[2px] w-0 bg-[var(--gold)] transition-all duration-500 group-hover:w-full"
+      />
+
+      {/* Price */}
+      <div className="absolute right-5 top-5">
+        <span className="inline-flex items-center rounded-full border border-[var(--gold)]/50 bg-[#111111]/85 px-4 py-2 font-display text-lg font-semibold text-[var(--gold)] shadow-lg backdrop-blur-md">
+          {price}
+        </span>
+      </div>
+
+      {/* Card content */}
+      <div className="relative z-10 p-6 sm:p-7">
+        <div className="mb-4 h-[2px] w-10 bg-[var(--gold)] transition-all duration-500 group-hover:w-16" />
+
+        <h3 className="mb-3 font-display text-3xl font-semibold leading-tight text-white transition-colors duration-300 group-hover:text-[var(--gold)] sm:text-4xl">
+          {title}
+        </h3>
+
+        <p className="mb-7 max-w-sm text-sm leading-6 text-white/70 sm:text-[15px]">
+          {description}
+        </p>
+
+        <div className="flex items-center justify-between gap-4">
+          <Link
+            href="/booking"
+            aria-label={`Book ${title}`}
+            className="inline-flex min-h-11 items-center gap-3 rounded-full border border-[var(--gold)] bg-[var(--gold)] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#111111] transition-all duration-300 hover:bg-transparent hover:text-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111]"
+          >
+            Book now
+            <span
+              aria-hidden="true"
+              className="text-base transition-transform duration-300 group-hover:translate-x-1"
             >
-              Book&nbsp;
-              <span className="inline-block transition-transform group-hover:translate-x-0.5">&#8594;</span>
-            </Link>
-            {/* subtle micro-interaction: shimmer under book btn on group hover */}
-            <span className="hidden sm:inline-block w-14 h-1 rounded-full bg-gradient-to-r from-[var(--gold)]/50 to-transparent opacity-0 group-hover:opacity-80 translate-y-2 group-hover:translate-y-0 transition duration-300 blur-[1.5px]" />
-          </div>
+              →
+            </span>
+          </Link>
+
+          <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/40">
+            Josh&apos;s Turkish Barbers
+          </span>
         </div>
       </div>
 
-      {/* Gold edge shimmer bottom left */}
-      <div className="absolute left-0 bottom-0 w-24 h-1 bg-gradient-to-r from-[var(--gold)]/70 via-transparent to-transparent blur-[1.5px] opacity-60" />
-      {/* Golden glowing dot for a modern touch */}
-      <div className="absolute top-6 left-6 w-3 h-3 rounded-full bg-[var(--gold)]/60 blur-[2px] pointer-events-none" />
+      {/* Bottom gold detail */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 right-0 h-[2px] w-20 bg-gradient-to-l from-[var(--gold)] to-transparent opacity-70"
+      />
     </article>
   );
 }
